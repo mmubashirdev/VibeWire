@@ -1,28 +1,35 @@
 {
-  "name": "auth",
+  "name": "social_media_app",
   "version": "1.0.0",
-  "description": "",
-  "keywords": [],
-  "license": "ISC",
-  "author": "",
+  "description": "Social Media app crud operations",
+  "homepage": "https://github.com/mmubashirdev/social_media_app#readme",
+  "bugs": {
+    "url": "https://github.com/mmubashirdev/social_media_app/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mmubashirdev/social_media_app.git"
+  },
+  "license": "MIT",
+  "author": "Muhammad Mubashir",
   "type": "commonjs",
   "main": "app.js",
   "scripts": {
-    "start": "node app.js",
-    "dev": "nodemon app.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
+    "cloudinary": "^2.9.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
-    "crypto": "^1.0.1",
-    "dotenv": "^17.4.2",
+    "dotenv": "^17.3.1",
     "express": "^5.2.1",
+    "http": "^0.0.1-security",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.4.1",
-    "multer": "^2.1.1",
-    "nodemailer": "^8.0.5",
+    "mongoose": "^9.2.4",
+    "multer": "^2.1.0",
+    "multer-storage-cloudinary": "^2.2.1",
     "socket.io": "^4.8.3"
   }
 }

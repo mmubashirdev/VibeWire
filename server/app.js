@@ -1,34 +1,50 @@
+require("dotenv").config();
+
 const express = require("express");
 const http = require("http");
-const userRoutes = require("./routes/user.routes");
-const postRoutes = require("./routes/post.routes");
-const likeRoutes = require("./routes/like.routes");
-const commentRoutes = require("./routes/comment.routes");
-const cookieParser = require("cookie-parser")
-const connectDB = require("./config");
+const path = require("path");
 const cors = require("cors");
-require("dotenv").config()
-const app  = express();
+const cookieParser = require("cookie-parser");
+const userRoutes = require("./app/routes/user.routes");
+const postRoutes = require("./app/routes/posts.routes");
+const commentRoutes = require("./app/routes/comment.routes");
+const followRoutes = require("./app/routes/follow.routes");
+const chatRoutes = require("./app/routes/chat.route");
+const connectDB = require("./config/db");
+const { socketSetup } = require("./app/services/socket.service");
+const notificationRoutes = require("./app/routes/notification.routes");
+const app = express();
 
-let {Server} = http.createServer(app)
+const server = http.createServer(app);
+socketSetup(server);
 
 connectDB();
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: ["http://localhost:5174", "http://localhost:5173"], 
     credentials: true,
   }),
 );
-app.use(cookieParser())
-app.use(express.static("public"))
-app.use("/uploads",express.static("uploads"))
+app.use(cookieParser());
 app.use(express.json());
+app.use(express.static(path.join(__dirname, "public")));
+app.use("/", userRoutes);
+app.use("/", postRoutes);
+app.use("/", commentRoutes);
+app.use("/", followRoutes);
+app.use("/", chatRoutes);
+app.use("/", notificationRoutes);
 
-app.use("/",userRoutes);
-app.use("/",postRoutes);
-app.use("/",likeRoutes);
-app.use("/",commentRoutes);
+app.use((err, req, res, next) => {
+  if (err?.name === "MulterError") {
+    return res.status(400).json({ error: err.message });
+  }
 
-app.listen(8000,()=>{
-  console.log("Server is running http://localhost:8000");
-})
+  return next(err);
+});
+
+const port = process.env.PORT || 3000;
+server.listen(port, () => {
+  console.log(`http://localhost:${port}/HTML/login.html`);
+});

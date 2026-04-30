@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+		Arial, sans-serif;
+}
+
+h1 {
+	margin: 42px 0 18px;
+	text-align: center;
+	color: #133f2e;
+	font-size: 2rem;
+}
+
+form {
+	width: min(100% - 32px, 430px);
+	margin: 0 auto;
+	padding: 28px;
+	border-radius: 18px;
+	border: 1px solid #d8e6dc;
+	background: #ffffff;
+	display: grid;
+}
+
+label {
+	color: #2f4f42;
+	font-size: 0.92rem;
+	font-weight: 600;
+	margin: 0 0 5px 0;
+}
+
+input,
+.input {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 12px 13px;
+	
+	border-radius: 10px;
+	background: #fcfffd;
+	font-size: 0.96rem;
+	color: #1f3128;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+.input:focus {
+	outline: none;
+	
+}
+
+button[type="submit"],
+.submit,
+input[type="submit"] {
+	width: 100%;
+	margin-top: 6px;
+	border: none;
+	border-radius: 10px;
+	padding: 12px;
+	background: linear-gradient(135deg, #2f8f66 0%, #245f47 100%);
+	color: #ffffff;
+	font-size: 0.98rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+	margin-top: 17px;
+}
+
+button[type="submit"]:hover,
+.submit:hover,
+input[type="submit"]:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 8px 20px rgba(36, 95, 71, 0.28);
+}
+
+button[type="submit"]:disabled {
+	cursor: not-allowed;
+	opacity: 0.78;
+}
+
+p {
+	width: min(100% - 32px, 430px);
+	margin: 12px auto 0;
+	color: #315246;
+}
+
+a {
+	color: #1f7352;
+	text-decoration: none;
+	font-weight: 600;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+form p {
+	width: 100%;
+	margin: -2px 0 0;
+	font-size: 0.9rem;
+	color: #b42318;
+}
+
+@media (max-width: 480px) {
+	h1 {
+		margin-top: 26px;
+		font-size: 1.7rem;
+	}
+
+	form {
+		width: min(100% - 22px, 430px);
+		padding: 20px;
+		border-radius: 14px;
+	}
+
+	p {
+		width: min(100% - 22px, 430px);
+	}
+}
